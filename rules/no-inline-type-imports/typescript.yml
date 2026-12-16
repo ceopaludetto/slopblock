@@ -1,0 +1,22 @@
+id: no-inline-type-imports-typescript
+language: tsx
+severity: warning
+message: 'Move this type into an `import type` statement'
+note: |
+  Import types with their own statement and keep values in a plain import:
+  `import { type Something, anotherThing } from "module";` becomes `import type { Something } from "module";` in the type import group and `import { anotherThing } from "module";` in the group of the module.
+  When every name in the braces is a type, write `import type { ... }` instead of marking each name.
+metadata:
+  rule: no-inline-type-imports
+  category: organization
+  description: 'Import types with `import type { Name }`, not with an inline `type` modifier inside the braces of a value import.'
+ignores:
+  - '**/*.d.ts'
+rule:
+  kind: import_specifier
+  regex: '^type\s'
+  # `import { type as kind }` imports a value named `type`, which the grammar reads as the name.
+  not:
+    has:
+      field: name
+      regex: '^type$'
