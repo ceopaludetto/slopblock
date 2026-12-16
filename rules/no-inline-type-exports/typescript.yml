@@ -1,0 +1,21 @@
+id: no-inline-type-exports-typescript
+language: tsx
+severity: warning
+message: 'Move this type into an `export type` statement'
+note: |
+  Export types with their own statement and keep values in a plain export:
+  `export { type Something, anotherThing } from "./module";` becomes `export type { Something } from "./module";` and `export { anotherThing } from "./module";`. Local exports such as `export { type Something, anotherThing };` split the same way.
+  When every name in the braces is a type, write `export type { ... }` instead of marking each name.
+metadata:
+  rule: no-inline-type-exports
+  category: organization
+  description: 'Export types with `export type { Name }`, not with an inline `type` modifier inside the braces of a value export.'
+ignores:
+  - '**/*.d.ts'
+rule:
+  kind: export_specifier
+  regex: '^type\s'
+  # The grammar reads `export { type as kind }`, which exports a value named `type`, as a type modifier followed by an error node.
+  not:
+    has:
+      kind: ERROR
