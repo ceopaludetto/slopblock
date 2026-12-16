@@ -84,6 +84,7 @@ The category groups rules by what they check: `control-flow`, `error-handling`, 
 | `require-blank-line-between-top-level-declarations` | spacing | Rust, TypeScript, Dart, Java | warning | Separate multi-line top-level declarations with a blank line. Single-line declarations and imports can stay grouped. |
 | `no-default-exports` | organization | TypeScript | warning | Use named exports. The rule skips config files and Expo Router routes. Use an `ast-grep-ignore` comment for any other framework entry point that needs a default export. |
 | `no-grouped-imports` | organization | Rust | error | Split `use a::{B, C};` into `use a::B;` and `use a::C;` on separate lines. |
+| `no-inline-type-exports` | organization | TypeScript | warning | Export types with `export type { Name }`, not with an inline `type` modifier inside the braces of a value export. |
 | `no-inline-type-imports` | organization | TypeScript | warning | Import types with `import type { Name }`, not with an inline `type` modifier inside the braces of a value import. |
 | `require-impl-after-trait` | organization | Rust | warning | When a file declares and implements a trait, the first `impl` comes right after the trait. |
 | `require-impl-method-order` | organization | Rust | hint | In an inherent `impl`, put `new` first and public methods before private ones. |

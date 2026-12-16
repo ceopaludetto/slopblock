@@ -1,0 +1,32 @@
+id: no-inline-type-exports-typescript
+snapshots:
+  "export {\n\ttype BotDefinition,\n\tbotDirectory,\n\tbotKey,\n} from \"./bot\";\n":
+    labels:
+    - source: type BotDefinition
+      style: primary
+      start: 10
+      end: 28
+  "export { type Something as Alias, anotherThing } from \"./module\";\n":
+    labels:
+    - source: type Something as Alias
+      style: primary
+      start: 9
+      end: 32
+  "export { type Something } from \"./module\";\n":
+    labels:
+    - source: type Something
+      style: primary
+      start: 9
+      end: 23
+  "export { type Something, anotherThing } from \"./module\";\n":
+    labels:
+    - source: type Something
+      style: primary
+      start: 9
+      end: 23
+  "type Something = { name: string };\nconst anotherThing = 1;\n\nexport { type Something, anotherThing };\n":
+    labels:
+    - source: type Something
+      style: primary
+      start: 69
+      end: 83

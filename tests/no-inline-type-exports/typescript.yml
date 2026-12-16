@@ -1,0 +1,39 @@
+id: no-inline-type-exports-typescript
+valid:
+  - |
+    export type { Something } from "./module";
+    export { anotherThing } from "./module";
+  - |
+    type Something = { name: string };
+    const anotherThing = 1;
+
+    export type { Something };
+    export { anotherThing };
+  - |
+    const type = "user";
+
+    export { type };
+  - |
+    const type = "user";
+
+    export { type as kind };
+  - |
+    export { typeOf } from "./type-of";
+invalid:
+  - |
+    export { type Something, anotherThing } from "./module";
+  - |
+    export { type Something } from "./module";
+  - |
+    export { type Something as Alias, anotherThing } from "./module";
+  - |
+    type Something = { name: string };
+    const anotherThing = 1;
+
+    export { type Something, anotherThing };
+  - |
+    export {
+    	type BotDefinition,
+    	botDirectory,
+    	botKey,
+    } from "./bot";
