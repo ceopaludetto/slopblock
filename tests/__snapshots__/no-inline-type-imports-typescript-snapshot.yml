@@ -1,0 +1,26 @@
+id: no-inline-type-imports-typescript
+snapshots:
+  "import React, { type FC as Component, useState } from \"react\";\n":
+    labels:
+    - source: type FC as Component
+      style: primary
+      start: 16
+      end: 36
+  "import {\n\tcreateContext,\n\ttype ReactNode,\n\tuseContext,\n} from \"react\";\n":
+    labels:
+    - source: type ReactNode
+      style: primary
+      start: 26
+      end: 40
+  "import { type Something } from \"module\";\n":
+    labels:
+    - source: type Something
+      style: primary
+      start: 9
+      end: 23
+  "import { type Something, anotherThing } from \"module\";\n":
+    labels:
+    - source: type Something
+      style: primary
+      start: 9
+      end: 23

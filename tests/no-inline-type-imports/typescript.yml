@@ -1,0 +1,31 @@
+id: no-inline-type-imports-typescript
+valid:
+  - |
+    import type { Something } from "module";
+
+    import { anotherThing } from "module";
+  - |
+    import type { FC as Component } from "react";
+
+    import React, { useState } from "react";
+  - |
+    import { type } from "arktype";
+  - |
+    import { typeOf } from "./type-of";
+  - |
+    import { type as kind } from "arktype";
+  - |
+    export { type Something, anotherThing } from "module";
+invalid:
+  - |
+    import { type Something, anotherThing } from "module";
+  - |
+    import { type Something } from "module";
+  - |
+    import React, { type FC as Component, useState } from "react";
+  - |
+    import {
+    	createContext,
+    	type ReactNode,
+    	useContext,
+    } from "react";
